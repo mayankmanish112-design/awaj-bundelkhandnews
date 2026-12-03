@@ -787,6 +787,20 @@ body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 
 </main>
 
+<!-- ================= SITE INFO MODAL (ABOUT, CONTACT, PRIVACY, DISCLAIMER) ================= -->
+<div id="siteInfoModal" class="fixed inset-0 bg-black/80 z-[1000011] flex items-center justify-center p-4 hidden">
+  <div class="bg-white rounded-3xl p-5 max-w-lg w-full space-y-3 shadow-2xl border-2 border-red-700 max-h-[85vh] flex flex-col">
+    <div class="flex justify-between items-center border-b pb-2">
+      <h3 id="siteInfoModalTitle" class="text-sm font-black text-slate-900"></h3>
+      <button type="button" onclick="closeSiteInfoModal()" class="text-lg font-bold text-gray-400 hover:text-black cursor-pointer">✕</button>
+    </div>
+    <div id="siteInfoModalBody" class="text-xs text-slate-700 leading-relaxed space-y-2.5 overflow-y-auto pr-1 flex-1"></div>
+    <button type="button" onclick="closeSiteInfoModal()" class="w-full bg-slate-900 hover:bg-black text-white font-bold py-2.5 rounded-xl text-xs cursor-pointer">
+      बंद करें
+    </button>
+  </div>
+</div>
+
 <!-- ================= NOTIFICATIONS INBOX MODAL (READERS + REPORTERS) ================= -->
 <div id="notificationsModal" class="fixed inset-0 bg-black/80 z-[1000008] flex items-center justify-center p-4 hidden">
   <div class="bg-white rounded-3xl p-5 max-w-md w-full space-y-3 shadow-2xl border-2 border-red-700">
@@ -1214,8 +1228,14 @@ body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 </div>
 </div>
 
-<!-- FOOTER -->
-<footer class="bg-white border-t py-4 text-center space-y-1">
+<!-- FOOTER WITH ADSENSE ESSENTIAL PAGES / SECTIONS -->
+<footer class="bg-white border-t py-5 px-4 text-center space-y-2.5">
+  <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-bold text-slate-700">
+    <button type="button" onclick="openSiteInfoModal('about')" class="hover:text-red-700 underline underline-offset-4 cursor-pointer">About Us (हमारे बारे में)</button>
+    <button type="button" onclick="openSiteInfoModal('contact')" class="hover:text-red-700 underline underline-offset-4 cursor-pointer">Contact Us (संपर्क करें)</button>
+    <button type="button" onclick="openSiteInfoModal('privacy')" class="hover:text-red-700 underline underline-offset-4 cursor-pointer">Privacy Policy (गोपनीयता नीति)</button>
+    <button type="button" onclick="openSiteInfoModal('disclaimer')" class="hover:text-red-700 underline underline-offset-4 cursor-pointer">Disclaimer (अस्वीकरण)</button>
+  </div>
   <div class="text-xs font-bold text-slate-800">© 2026 आवाज़ बुंदेलखंड न्यूज़ | निष्पक्ष डिजिटल पत्रकारिता</div>
   <div class="text-[11px] font-black text-red-700 tracking-wide uppercase">This app created by Mayank Yaduvanshi Mamna</div>
 </footer>
@@ -1298,6 +1318,52 @@ function escapeHTML(value) {
 return String(value || "").replace(/[&<>"']/g, char => ({
 "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 })[char]);
+}
+
+/* ================= FOOTER INFO PAGES MODAL ================= */
+const SITE_INFO_PAGES = {
+  about: {
+    title: "About Us — आवाज़ बुंदेलखंड न्यूज़",
+    html: `
+      <p><strong>आवाज़ बुंदेलखंड न्यूज़</strong> (aawajbundelkhandnews.in) बुंदेलखंड क्षेत्र—हमीरपुर, सरीला, ममना, महोबा, झांसी और आसपास के ग्रामीण व शहरी इलाकों से जुड़ी ताज़ा खबरें, जनहित के मुद्दे और ग्राउंड रिपोर्ट प्रस्तुत करने वाला डिजिटल समाचार मंच है।</p>
+      <p>हमारा उद्देश्य स्थानीय नागरिकों, किसानों, युवाओं और समाज से जुड़ी सही, संतुलित और समयबद्ध जानकारी सरल भाषा में पाठकों तक पहुँचाना है।</p>
+    `
+  },
+  contact: {
+    title: "Contact Us — संपर्क करें",
+    html: `
+      <p>समाचार सुझाव, स्थानीय समस्या, विज्ञापन या संपादकीय संपर्क के लिए आप हमसे नीचे दिए गए माध्यमों से जुड़ सकते हैं:</p>
+      <p><strong>पोर्टल:</strong> https://aawajbundelkhandnews.in</p>
+      <p><strong>संपर्क नंबर / WhatsApp:</strong> +91 8853252811</p>
+      <p><strong>क्षेत्र:</strong> ममना, तहसील सरीला, जनपद हमीरपुर, उत्तर प्रदेश</p>
+    `
+  },
+  privacy: {
+    title: "Privacy Policy — गोपनीयता नीति",
+    html: `
+      <p><strong>आवाज़ बुंदेलखंड न्यूज़</strong> पाठकों की गोपनीयता का सम्मान करता है। जब आप पाठक खाते के लिए पंजीकरण या लॉगिन करते हैं, तो केवल आवश्यक जानकारी (जैसे नाम और मोबाइल नंबर) सेवा के संचालन के लिए उपयोग की जाती है।</p>
+      <p>हम उपयोगकर्ताओं की निजी जानकारी अनावश्यक रूप से तीसरे पक्ष को नहीं बेचते। वेबसाइट पर विज्ञापन सेवाओं (जैसे Google AdSense) द्वारा कुकीज़ या ब्राउज़र पहचान का उपयोग प्रासंगिक विज्ञापन दिखाने और साइट अनुभव सुधारने के लिए किया जा सकता है।</p>
+    `
+  },
+  disclaimer: {
+    title: "Disclaimer — अस्वीकरण",
+    html: `
+      <p>इस वेबसाइट और ऐप पर प्रकाशित समाचार, वीडियो और जानकारी सामान्य सूचना व जन-जागरूकता के उद्देश्य से साझा की जाती है। यद्यपि हर संभव प्रयास किया जाता है कि जानकारी सटीक और अद्यतन हो, फिर भी किसी भी जानकारी की पूर्णता या तात्कालिकता की निरपेक्ष गारंटी नहीं दी जाती।</p>
+      <p>प्रायोजित विज्ञापनों या बाहरी लिंक (जैसे YouTube / Facebook) की सामग्री के लिए संबंधित स्रोत या विज्ञापनदाता उत्तरदायी हो सकते हैं।</p>
+    `
+  }
+};
+
+function openSiteInfoModal(pageKey) {
+  const page = SITE_INFO_PAGES[pageKey];
+  if (!page) return;
+  document.getElementById("siteInfoModalTitle").innerText = page.title;
+  document.getElementById("siteInfoModalBody").innerHTML = page.html;
+  document.getElementById("siteInfoModal").classList.remove("hidden");
+}
+
+function closeSiteInfoModal() {
+  document.getElementById("siteInfoModal").classList.add("hidden");
 }
 
 /* ================= CENTER-SCREEN ACTIVE VIDEO AUDIO CONTROLLER ================= */
