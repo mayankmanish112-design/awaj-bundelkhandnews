@@ -9,8 +9,8 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="आवाज़ बुंदेलखंड न्यूज़ - निष्पक्ष डिजिटल पत्रकारिता">
 <meta property="og:description" content="बुंदेलखंड की हर ताज़ा खबर और ग्राउंड रिपोर्ट सीधे अपने मोबाइल पर पढ़ें।">
-<meta property="og:image" content="https://awajbundelkhandnews.in/assets/logo.png">
-<meta property="og:url" content="https://mayankmanish112-design.github.io">
+<meta property="og:image" content="https://aawajbundelkhandnews.in/assets/logo.png">
+<meta property="og:url" content="https://aawajbundelkhandnews.in">
 
 <link rel="preconnect" href="https://cdn.tailwindcss.com">
 <link rel="preconnect" href="https://www.gstatic.com">
@@ -680,7 +680,7 @@ body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
     जब कोई यूज़र खबर या लाइव वीडियो शेयर करेगा, तो HD फोटो कार्ड और WhatsApp संदेश में नीचे दिया गया लिंक छपेगा:
   </p>
   <div class="flex gap-2">
-    <input id="adminAppDownloadLinkInput" type="url" class="flex-1 border rounded-xl px-3 py-2 text-xs font-bold bg-white outline-none focus:border-blue-700" placeholder="https://mayankmanish112-design.github.io">
+    <input id="adminAppDownloadLinkInput" type="url" class="flex-1 border rounded-xl px-3 py-2 text-xs font-bold bg-white outline-none focus:border-blue-700" placeholder="https://aawajbundelkhandnews.in">
     <button type="button" onclick="saveAppDownloadLink()" class="bg-blue-800 hover:bg-blue-900 text-white font-black px-4 py-2 rounded-xl text-xs shadow">
       लिंक सेव करें
     </button>
@@ -1245,7 +1245,7 @@ let currentUserPhone = null;
 let isAdmin = false;
 let isReporter = false;
 let currentMobileReader = null;
-let appDownloadUrl = "https://mayankmanish112-design.github.io";
+let appDownloadUrl = "https://aawajbundelkhandnews.in";
 let currentNewsLimit = 25;
 let latestLiveBroadcastData = null;
 
@@ -1333,7 +1333,6 @@ function getCenterFocusedVideo() {
     const distX = Math.abs(screenCenterX - vidCenterX);
     const totalDist = distY + distX * 0.4;
 
-    // Only consider videos reasonably near the middle band of the screen
     if (distY < vh * 0.48 && totalDist < bestDistance) {
       bestDistance = totalDist;
       bestVideo = vid;
@@ -1369,7 +1368,7 @@ window.addEventListener("resize", syncCenterScreenVideoAudio, { passive: true })
 function loadAppDownloadLink() {
   db.ref("settings/appDownloadLink").on("value", snap => {
     if (snap.exists() && snap.val()) appDownloadUrl = snap.val();
-    else appDownloadUrl = location.href.split("#")[0];
+    else appDownloadUrl = "https://aawajbundelkhandnews.in";
     const inp = document.getElementById("adminAppDownloadLinkInput");
     if (inp) inp.value = appDownloadUrl;
   });
@@ -2038,7 +2037,7 @@ function switchFeedLiveCameraFacing() {
 }
 
 function shareLiveStreamToFriends() {
-  const linkToShare = appDownloadUrl || location.href.split("#")[0];
+  const linkToShare = appDownloadUrl || "https://aawajbundelkhandnews.in";
   const headline = (latestLiveBroadcastData && latestLiveBroadcastData.mainHeadline)
     ? latestLiveBroadcastData.mainHeadline
     : "आवाज़ बुंदेलखंड न्यूज़ पर सीधा प्रसारण (LIVE)";
@@ -2245,7 +2244,7 @@ function openIcard(rep){
   document.getElementById("cardName").innerText = rep.name || "रिपोर्टर";
   document.getElementById("cardId").innerText = rep.pressId || ("ABN-RP-" + Math.floor(1000 + Math.random() * 9000));
   document.getElementById("cardPhoto").src = rep.photo || DEFAULT_PHOTO;
-  const qrData = encodeURIComponent(`https://awajbundelkhandnews.in/verify?id=${rep.pressId || 'ABN'}&phone=${rep.phone}&name=${rep.name}`);
+  const qrData = encodeURIComponent(`https://aawajbundelkhandnews.in/verify?id=${rep.pressId || 'ABN'}&phone=${rep.phone}&name=${rep.name}`);
   document.getElementById("cardQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${qrData}`;
   document.getElementById("icardModal").classList.remove("hidden");
 }
@@ -2768,7 +2767,7 @@ function drawWrappedCardHeadlineHD(ctx, text, x, y, maxWidth, lineHeight, maxLin
 }
 
 function buildAndShareNewsCard(title, imageUrl, content) {
-  const linkToShare = appDownloadUrl || location.href.split("#")[0];
+  const linkToShare = appDownloadUrl || "https://aawajbundelkhandnews.in";
   preparedShareTitle = title;
   preparedShareText = `*${title}*\n\n📲 पूरी खबर पढ़ने व ताज़ा बुंदेलखंड न्यूज़ देखने के लिए ऐप इंस्टॉल करें:\n${linkToShare}`;
 
