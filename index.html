@@ -2,7 +2,9 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>आवाज़ बुंदेलखंड न्यूज़</title>
 
 <!-- SOCIAL SHARE / OPEN GRAPH META TAGS -->
@@ -90,7 +92,7 @@ body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 </style>
 </head>
 
-<body class="bg-gray-100 font-sans min-h-screen flex flex-col" onclick="enableAudioOnFirstTouch()">
+<body class="bg-[#eceff4] font-sans min-h-screen flex flex-col" onclick="enableAudioOnFirstTouch()">
 
 <!-- LIVE IN-APP NOTIFICATION TOAST BANNER -->
 <div id="liveNotifToast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[1000009] max-w-md w-[94%] bg-slate-950 text-white border-2 border-amber-400 rounded-2xl shadow-2xl p-3 flex items-start gap-2.5">
@@ -108,70 +110,66 @@ body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
   <button type="button" onclick="hideNotifToast()" class="text-slate-400 hover:text-white text-sm font-bold px-1">✕</button>
 </div>
 
-<!-- HEADER -->
-<header class="bg-red-700 text-white shadow-md sticky top-0 z-50">
-<div class="max-w-4xl mx-auto px-3 py-2 flex justify-between items-center gap-1">
+<!-- CLEAN MOBILE-APP HEADER (NO DOMAIN TEXT SHOWN) -->
+<header class="bg-[#c41212] text-white shadow-md sticky top-0 z-50">
+<div class="max-w-4xl mx-auto px-2.5 py-1.5 flex justify-between items-center gap-1">
 
-<div class="flex items-center gap-2">
-<div class="w-10 h-10 rounded-xl shadow-md border-2 border-amber-400 overflow-hidden bg-gradient-to-b from-[#8B0000] via-[#A00000] to-[#002D62] flex flex-col items-center justify-between p-0.5 shrink-0">
-  <span class="text-[8px] font-black text-white leading-none tracking-tighter mt-0.5">आवाज</span>
-  <span class="text-[7px] font-black text-white leading-none tracking-tighter">बुंदेलखंड</span>
-  <div class="w-full bg-[#002244] text-center rounded-[2px] py-0.5 border-t border-amber-400/60">
-    <span class="text-[9px] font-black text-white tracking-widest leading-none">NEWS</span>
+<div class="flex items-center gap-1.5 min-w-0">
+<div class="w-8 h-8 rounded-lg shadow border border-amber-300 overflow-hidden bg-gradient-to-b from-[#8B0000] via-[#A00000] to-[#002D62] flex flex-col items-center justify-between p-0.5 shrink-0">
+  <span class="text-[6px] font-black text-white leading-none tracking-tighter">आवाज</span>
+  <div class="w-full bg-[#002244] text-center rounded-[1px] py-[1px]">
+    <span class="text-[7px] font-black text-amber-300 tracking-wider leading-none">NEWS</span>
   </div>
 </div>
 
-<div>
-<h1 class="text-sm sm:text-lg font-black leading-none tracking-wide">आवाज़ बुंदेलखंड न्यूज़</h1>
-<span class="text-[9px] sm:text-[10px] text-red-100 font-medium">डिजिटल मीडिया नेटवर्क</span>
+<div class="truncate">
+<h1 class="text-xs sm:text-base font-black leading-none tracking-wide truncate">आवाज़ बुंदेलखंड न्यूज़</h1>
+<span class="text-[9px] text-red-100 font-medium leading-tight block truncate">मीडिया नेटवर्क</span>
 </div>
 </div>
 
-<div id="authHeaderArea" class="flex items-center gap-1.5">
+<div id="authHeaderArea" class="flex items-center gap-1 shrink-0">
 <!-- NOTIFICATION BELL BUTTON (READERS + REPORTERS) -->
-<button type="button" id="btnNotifBell" onclick="openNotificationsModal()" title="सूचनाएं / Notifications" class="relative text-xs bg-white/15 hover:bg-white/25 text-white font-bold px-2.5 py-1.5 rounded-full border border-white/30 transition cursor-pointer">
+<button type="button" id="btnNotifBell" onclick="openNotificationsModal()" title="सूचनाएं / Notifications" class="relative text-[11px] bg-white/15 hover:bg-white/25 text-white font-bold px-2 py-1 rounded-full border border-white/25 transition cursor-pointer">
   <i class="fa-solid fa-bell text-amber-300"></i>
-  <span id="notifUnreadBadge" class="hidden absolute -top-1 -right-1 bg-amber-400 text-slate-950 text-[9px] font-black min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center shadow">0</span>
+  <span id="notifUnreadBadge" class="hidden absolute -top-1 -right-1 bg-amber-400 text-slate-950 text-[8px] font-black min-w-[15px] h-3.5 px-1 rounded-full flex items-center justify-center shadow">0</span>
 </button>
 
 <!-- READER MOBILE + PASSWORD LOGIN / REGISTER BUTTON -->
-<button type="button" id="btnReaderMobileLogin" onclick="openReaderAuthModal('login')" class="text-[11px] bg-white hover:bg-gray-100 text-slate-900 font-black px-2.5 py-1.5 rounded-full shadow-sm flex items-center gap-1 transition cursor-pointer">
-  <i class="fa-solid fa-mobile-screen-button text-red-700"></i> <span class="hidden sm:inline">पाठक</span> लॉगिन / रजिस्टर
+<button type="button" id="btnReaderMobileLogin" onclick="openReaderAuthModal('login')" class="text-[10px] bg-white hover:bg-gray-100 text-slate-900 font-black px-2 py-1 rounded-full shadow-xs flex items-center gap-1 transition cursor-pointer">
+  <i class="fa-solid fa-user text-red-700 text-[9px]"></i> <span>लॉगिन</span>
 </button>
 
 <!-- LOGGED-IN READER BADGE -->
-<div id="readerMobileBadge" class="hidden items-center gap-1.5 bg-white/15 px-2 py-1 rounded-full border border-white/30">
-  <div class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] flex items-center justify-center shrink-0">
-    <i class="fa-solid fa-user"></i>
-  </div>
-  <span id="readerMobileName" class="text-[10px] font-bold text-white max-w-[85px] truncate"></span>
-  <button type="button" onclick="logoutReaderMobile()" title="लॉगआउट" class="text-[10px] text-amber-300 hover:text-white ml-0.5">✕</button>
+<div id="readerMobileBadge" class="hidden items-center gap-1 bg-white/15 px-2 py-0.5 rounded-full border border-white/30">
+  <span id="readerMobileName" class="text-[10px] font-bold text-white max-w-[70px] truncate"></span>
+  <button type="button" onclick="logoutReaderMobile()" title="लॉगआउट" class="text-[10px] text-amber-300 hover:text-white">✕</button>
 </div>
 
-<button type="button" onclick="openUserAdSection()" class="text-[11px] bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-2.5 py-1.5 rounded-full shadow-sm flex items-center gap-1 active:scale-95 transition">
-  <i class="fa-solid fa-bullhorn text-red-700"></i> प्रचार
+<button type="button" onclick="openUserAdSection()" class="text-[10px] bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-2 py-1 rounded-full shadow-xs flex items-center gap-0.5 active:scale-95 transition">
+  <i class="fa-solid fa-bullhorn text-red-700 text-[9px]"></i> प्रचार
 </button>
 
-<button type="button" id="btnLoginOpen" onclick="openStaffLoginModal('admin')" class="text-[11px] bg-slate-900 text-white font-bold px-2.5 py-1.5 rounded-full shadow-sm hover:bg-black">
-  <i class="fa-solid fa-user-lock text-amber-400"></i> स्टाफ़
+<button type="button" id="btnLoginOpen" onclick="openStaffLoginModal('admin')" class="text-[10px] bg-slate-900 text-white font-bold px-2 py-1 rounded-full shadow-xs hover:bg-black">
+  <i class="fa-solid fa-user-lock text-amber-400 text-[9px]"></i> स्टाफ़
 </button>
 
-<div id="userProfileBadge" class="hidden items-center gap-1.5">
-  <span id="userRoleBadge" class="text-[10px] bg-red-900 px-2 py-1 rounded-full font-bold"></span>
-  <button type="button" onclick="logoutDirect()" title="स्टाफ़ लॉगआउट" class="text-xs bg-black/40 p-1.5 rounded-full hover:bg-black/60">
+<div id="userProfileBadge" class="hidden items-center gap-1">
+  <span id="userRoleBadge" class="text-[9px] bg-red-950 px-2 py-0.5 rounded-full font-bold"></span>
+  <button type="button" onclick="logoutDirect()" title="स्टाफ़ लॉगआउट" class="text-[10px] bg-black/40 p-1 rounded-full hover:bg-black/60">
     <i class="fa-solid fa-power-off"></i>
   </button>
 </div>
 </div>
 </div>
 
-<!-- SLOW BREAKING TICKER -->
-<div class="bg-[#001428] text-white text-xs flex items-center border-t border-red-800">
-<span class="bg-[#C8102E] text-amber-300 px-2.5 py-1 font-black text-[10px] uppercase shrink-0 tracking-wider z-10">
-<i class="fa-solid fa-bolt animate-pulse"></i> ब्रेकिंग
+<!-- BREAKING TICKER -->
+<div class="bg-[#081326] text-white text-xs flex items-center border-t border-red-800/80">
+<span class="bg-[#d61627] text-amber-200 px-2 py-0.5 font-black text-[10px] shrink-0 flex items-center gap-1 z-10">
+<i class="fa-solid fa-bolt text-amber-300 text-[9px]"></i> ब्रेकिंग
 </span>
 <div class="ticker-wrap w-full py-0.5">
-<div id="liveTickerText" class="ticker-move text-xs font-semibold text-amber-200">
+<div id="liveTickerText" class="ticker-move text-[11px] font-bold text-white">
 आवाज़ बुंदेलखंड न्यूज़: हमीरपुर, सरीला, महोबा, झांसी की ताज़ा ग्राउंड जीरो खबरें सीधे आपके मोबाइल पर!
 </div>
 </div>
@@ -179,20 +177,20 @@ body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 </header>
 
 <!-- STAFF NAVIGATION BAR -->
-<nav id="staffNavigation" class="hidden bg-white border-b sticky top-[72px] z-40 shadow-sm">
+<nav id="staffNavigation" class="hidden bg-white border-b sticky top-[56px] z-40 shadow-sm">
 <div class="max-w-4xl mx-auto flex justify-around text-xs font-bold overflow-x-auto">
-<button onclick="switchTab('feed')" id="tabFeed" class="navtab py-3 px-2 border-b-2 border-red-700 text-red-700 whitespace-nowrap">मुख्य समाचार</button>
-<button onclick="switchTab('liveStudio')" id="tabLiveStudio" class="navtab py-3 px-2 border-b-2 border-transparent text-red-600 font-black whitespace-nowrap flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span> लाइव स्टूडियो</button>
-<button onclick="switchTab('reporter')" id="tabReporter" class="navtab py-3 px-2 border-b-2 border-transparent text-gray-500 whitespace-nowrap">नई ख़बर पोस्ट</button>
-<button onclick="switchTab('shortsPost')" id="tabShortsPost" class="navtab py-3 px-2 border-b-2 border-transparent text-gray-500 whitespace-nowrap"><i class="fa-solid fa-bolt text-amber-500"></i> शॉर्ट वीडियो</button>
-<button onclick="switchTab('wallet')" id="tabWallet" class="navtab py-3 px-2 border-b-2 border-transparent text-gray-500 whitespace-nowrap">मेरा पर्स (₹30)</button>
-<button onclick="switchTab('admin')" id="tabAdmin" class="navtab hidden py-3 px-2 border-b-2 border-transparent text-gray-500 whitespace-nowrap">ख़बर समीक्षा</button>
-<button onclick="switchTab('manageAds')" id="tabManageAds" class="navtab hidden py-3 px-2 border-b-2 border-transparent text-gray-500 whitespace-nowrap"><i class="fa-solid fa-rectangle-ad text-blue-600"></i> विज्ञापन व ऐप लिंक</button>
-<button onclick="switchTab('manageReporters')" id="tabManageReporters" class="navtab hidden py-3 px-2 border-b-2 border-transparent text-gray-500 whitespace-nowrap">रिपोर्टर व कार्ड</button>
+<button onclick="switchTab('feed')" id="tabFeed" class="navtab py-2.5 px-2 border-b-2 border-red-700 text-red-700 whitespace-nowrap">मुख्य समाचार</button>
+<button onclick="switchTab('liveStudio')" id="tabLiveStudio" class="navtab py-2.5 px-2 border-b-2 border-transparent text-red-600 font-black whitespace-nowrap flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span> लाइव स्टूडियो</button>
+<button onclick="switchTab('reporter')" id="tabReporter" class="navtab py-2.5 px-2 border-b-2 border-transparent text-gray-500 whitespace-nowrap">नई ख़बर पोस्ट</button>
+<button onclick="switchTab('shortsPost')" id="tabShortsPost" class="navtab py-2.5 px-2 border-b-2 border-transparent text-gray-500 whitespace-nowrap"><i class="fa-solid fa-bolt text-amber-500"></i> शॉर्ट वीडियो</button>
+<button onclick="switchTab('wallet')" id="tabWallet" class="navtab py-2.5 px-2 border-b-2 border-transparent text-gray-500 whitespace-nowrap">मेरा पर्स (₹30)</button>
+<button onclick="switchTab('admin')" id="tabAdmin" class="navtab hidden py-2.5 px-2 border-b-2 border-transparent text-gray-500 whitespace-nowrap">ख़बर समीक्षा</button>
+<button onclick="switchTab('manageAds')" id="tabManageAds" class="navtab hidden py-2.5 px-2 border-b-2 border-transparent text-gray-500 whitespace-nowrap"><i class="fa-solid fa-rectangle-ad text-blue-600"></i> विज्ञापन व ऐप लिंक</button>
+<button onclick="switchTab('manageReporters')" id="tabManageReporters" class="navtab hidden py-2.5 px-2 border-b-2 border-transparent text-gray-500 whitespace-nowrap">रिपोर्टर व कार्ड</button>
 </div>
 </nav>
 
-<main class="max-w-4xl mx-auto p-4 flex-grow w-full">
+<main class="max-w-4xl mx-auto p-3 flex-grow w-full">
 
 <!-- USER AD BOOKING SECTION -->
 <section id="userAdSection" class="hidden bg-white p-5 rounded-2xl shadow-lg border-2 border-amber-400 space-y-4 mb-4">
@@ -390,31 +388,31 @@ body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 </section>
 
 <!-- ================= MAIN FEED SECTION ================= -->
-<section id="feedSection" class="space-y-4">
+<section id="feedSection" class="space-y-3">
 
 <!-- MOBILE + PASSWORD READER BAR -->
-<div id="readerMobileBanner" class="bg-white border border-red-200 p-2.5 rounded-2xl flex items-center justify-between gap-2 shadow-xs">
-  <div class="flex items-center gap-2">
-    <div class="w-8 h-8 rounded-full bg-red-50 text-red-700 flex items-center justify-center shrink-0 border border-red-200">
-      <i class="fa-solid fa-mobile-screen-button text-sm"></i>
+<div id="readerMobileBanner" class="bg-white border border-slate-200 px-3 py-2 rounded-2xl flex items-center justify-between gap-2 shadow-2xs">
+  <div class="flex items-center gap-2 min-w-0">
+    <div class="w-7 h-7 rounded-full bg-red-50 text-red-700 flex items-center justify-center shrink-0 border border-red-200">
+      <i class="fa-solid fa-mobile-screen-button text-xs"></i>
     </div>
-    <div>
-      <h4 class="text-[11px] font-black text-slate-900 leading-tight">मोबाइल नंबर और पासवर्ड से जुड़ें</h4>
-      <p class="text-[9px] text-gray-600">नया रजिस्ट्रेशन करें या लॉगिन करके खबरें लाइक व शेयर करें</p>
+    <div class="truncate">
+      <h4 class="text-[11px] font-black text-slate-900 leading-tight truncate">पाठक खाता • लाइक व शेयर</h4>
+      <p class="text-[9px] text-gray-500 truncate">मोबाइल नंबर और पासवर्ड से जुड़ें</p>
     </div>
   </div>
   <div class="flex items-center gap-1.5 shrink-0">
-    <button type="button" onclick="openReaderAuthModal('register')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black px-2.5 py-1.5 rounded-full shadow-sm cursor-pointer">
+    <button type="button" onclick="openReaderAuthModal('register')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-2xs cursor-pointer">
       रजिस्टर
     </button>
-    <button type="button" onclick="openReaderAuthModal('login')" class="bg-red-700 hover:bg-red-800 text-white text-[10px] font-black px-2.5 py-1.5 rounded-full shadow-sm cursor-pointer">
+    <button type="button" onclick="openReaderAuthModal('login')" class="bg-red-700 hover:bg-red-800 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-2xs cursor-pointer">
       लॉगिन
     </button>
   </div>
 </div>
 
 <!-- SINGLE LIVE BROADCAST CARD WITH CUSTOM TV FRAME, WATERMARK, CAMERA & SHARE -->
-<div id="publicLiveStreamCard" class="hidden bg-white rounded-2xl overflow-hidden border-2 border-red-700 shadow-2xl">
+<div id="publicLiveStreamCard" class="hidden bg-white rounded-2xl overflow-hidden border-2 border-red-700 shadow-lg">
   <div class="bg-gradient-to-r from-[#8B0000] via-[#C8102E] to-[#002244] text-white px-3 py-1.5 flex items-center justify-between text-xs font-black">
     <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping"></span> आवाज़ बुंदेलखंड LIVE</span>
     <span class="text-[10px] bg-black/35 text-amber-300 px-2 py-0.5 rounded-full border border-amber-400/40">सीधा प्रसारण</span>
@@ -490,63 +488,57 @@ body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
   </div>
 </div>
 
-<!-- PROMOTION BANNER -->
-<div onclick="openUserAdSection()" class="bg-gradient-to-r from-amber-500 to-red-600 text-white p-3 rounded-2xl shadow-md flex items-center justify-between cursor-pointer hover:opacity-95 transition">
-  <div class="flex items-center gap-2.5">
-    <div class="w-9 h-9 rounded-xl bg-white text-red-700 flex items-center justify-center text-lg font-black shrink-0"><i class="fa-solid fa-bullhorn"></i></div>
-    <div>
-      <h4 class="text-xs font-black leading-tight">अपनी दुकान / व्यापार का प्रचार यहाँ लगाएं</h4>
-      <p class="text-[9px] text-amber-100 font-semibold">मात्र ₹100 से शुरू • सीधे बुंदेलखंड के पाठकों तक पहुंचे</p>
-    </div>
-  </div>
-  <span class="bg-white text-slate-900 text-[10px] font-black px-2.5 py-1 rounded-full shadow-sm shrink-0">बुक करें</span>
-</div>
-
-<!-- SPECIAL ADMIN AUTO-PLAY VIDEO AD -->
-<div id="adminHouseAdCard" class="hidden bg-gradient-to-br from-[#001D4A] via-[#002D62] to-[#8B0000] p-3 rounded-3xl border-2 border-amber-400 shadow-xl space-y-2 text-white">
-  <div class="flex justify-between items-center border-b border-white/20 pb-1.5">
-    <div class="flex items-center gap-2">
-      <div class="w-8 h-8 rounded-lg border border-amber-400 bg-white p-0.5 flex flex-col items-center justify-center shadow">
+<!-- SPECIAL ADMIN VIDEO AD CARD (MATCHING SCREENSHOT CARD STYLE) -->
+<div id="adminHouseAdCard" class="hidden bg-gradient-to-br from-[#081b4b] via-[#0d2763] to-[#9b111e] p-3 rounded-3xl border-[3px] border-[#f59e0b] shadow-lg space-y-2.5 text-white">
+  <div class="flex justify-between items-start gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="w-10 h-10 rounded-lg border border-amber-300 bg-white p-0.5 flex flex-col items-center justify-between shadow shrink-0">
         <span class="text-[7px] font-black text-red-700 leading-none">आवाज</span>
-        <span class="text-[6px] font-black text-blue-900 leading-none">NEWS</span>
+        <div class="w-full bg-[#002244] text-center rounded-[2px] py-[1px]">
+          <span class="text-[7px] font-black text-amber-300 leading-none">NEWS</span>
+        </div>
       </div>
-      <div>
-        <h4 id="adminAdTitleShow" class="text-xs font-black tracking-wide text-amber-300">आवाज़ बुंदेलखंड न्यूज़ • स्पेशल विज्ञापन</h4>
-        <span id="adminAdSubtitleShow" class="text-[9px] text-slate-200">प्रधान संपादक मयंक सिंह द्वारा विशेष रूप से प्रस्तुत</span>
+      <div class="min-w-0">
+        <h4 id="adminAdTitleShow" class="text-xs sm:text-sm font-black tracking-wide text-white truncate">आवाज़ बुंदेलखंड न्यूज़</h4>
+        <span id="adminAdSubtitleShow" class="text-[10px] text-slate-200 block truncate">विज्ञापन देने और रिपोर्टर बनने के लिये सम्पर्क करें</span>
       </div>
     </div>
-    <span class="bg-red-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full animate-pulse flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> स्पेशल Ad</span>
+    <span class="bg-[#e11d2a] text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow flex items-center gap-1.5 shrink-0">
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span> स्पेशल Ad
+    </span>
   </div>
+
   <div class="w-full rounded-2xl overflow-hidden bg-black shadow-inner border border-white/10 relative">
-    <video id="adminAutoplayVideo" autoplay loop muted playsinline controls class="w-full h-auto max-h-[380px] object-contain mx-auto"><source id="adminVideoSource" src="" type="video/mp4"></video>
-    <button type="button" id="soundToggleBtn" onclick="toggleAdSound()" class="absolute top-2 right-2 bg-black/75 hover:bg-black text-amber-300 font-bold px-2.5 py-1 rounded-full text-[10px] flex items-center gap-1 shadow-md border border-amber-400/50 backdrop-blur-sm z-20"><i id="soundIcon" class="fa-solid fa-volume-xmark text-red-400"></i> <span id="soundText">आवाज़ चालू करें</span></button>
+    <video id="adminAutoplayVideo" autoplay loop muted playsinline controls class="w-full h-auto max-h-[420px] object-contain mx-auto block"><source id="adminVideoSource" src="" type="video/mp4"></video>
+    <button type="button" id="soundToggleBtn" onclick="toggleAdSound()" class="absolute top-3 right-3 bg-[#171208]/85 hover:bg-black text-[#facc15] font-bold px-3 py-1.5 rounded-full text-[11px] flex items-center gap-1.5 shadow-md border border-[#facc15]/40 backdrop-blur-xs z-20 cursor-pointer"><i id="soundIcon" class="fa-solid fa-volume-xmark text-red-400"></i> <span id="soundText">आवाज़ चालू करें</span></button>
   </div>
-  <div class="flex items-center justify-between pt-1">
-    <p class="text-[10px] text-slate-200">आवाज़ बुंदेलखंड न्यूज़ को सीधे शेयर करें:</p>
-    <a id="adminAdActionBtn" href="javascript:shareArticle()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-3 py-1 rounded-xl text-xs flex items-center gap-1 shadow"><i class="fa-brands fa-whatsapp text-sm"></i> संपर्क / शेयर</a>
+
+  <div class="flex items-center justify-between gap-2 pt-0.5">
+    <p class="text-[11px] font-semibold text-white/95 truncate">आवाज़ बुंदेलखंड न्यूज़ को सीधे शेयर करें:</p>
+    <a id="adminAdActionBtn" href="javascript:shareArticle()" class="bg-[#16a34a] hover:bg-green-700 text-white font-black px-3.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5 shadow shrink-0"><i class="fa-brands fa-whatsapp text-sm"></i> संपर्क / शेयर</a>
   </div>
 </div>
 
 <!-- 50 SECONDS SHORTS BAR -->
-<div class="bg-white p-3 rounded-2xl border shadow-sm space-y-2">
+<div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
 <div class="flex items-center justify-between">
-<span class="text-xs font-black text-gray-800 flex items-center gap-1.5"><i class="fa-solid fa-bolt text-amber-500"></i> बुंदेलखंड शॉर्ट्स (50 Sec रील्स)</span>
-<span class="text-[9px] bg-red-100 text-red-700 font-extrabold px-1.5 py-0.5 rounded">लाइव बुलेटिन</span>
+<span class="text-xs font-black text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-bolt text-amber-500"></i> बुंदेलखंड शॉर्ट्स (50 Sec रील्स)</span>
+<span class="text-[9px] bg-red-100 text-red-700 font-extrabold px-2 py-0.5 rounded">लाइव बुलेटिन</span>
 </div>
 <div id="shortsBarContainer" class="flex gap-2.5 overflow-x-auto no-scrollbar py-1">
-<p class="text-[10px] text-gray-400 py-2">कोई शॉर्ट वीडियो उपलब्ध नहीं है।</p>
+<p class="text-[11px] text-gray-400 py-1.5">अभी कोई 50-सेकेंड रील्स उपलब्ध नहीं हैं।</p>
 </div>
 </div>
 
 <!-- MULTIPLE LIVE SPONSORED ADS -->
 <div id="multipleAdsContainer" class="space-y-3 hidden"></div>
 
-<div class="flex items-center justify-between pb-2 border-b">
-<h3 class="text-sm font-bold text-gray-800 flex items-center gap-2"><span class="inline-block w-2.5 h-2.5 bg-red-600 rounded-full animate-ping"></span> मुख्य बुलेटिन व ताज़ा ख़बरें</h3>
-<span class="text-[11px] text-gray-500" id="liveTime"></span>
+<div class="flex items-center justify-between pt-1 pb-1">
+<h3 class="text-sm font-black text-slate-900 flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 bg-red-600 rounded-full animate-ping"></span> मुख्य बुलेटिन व ताज़ा ख़बरें</h3>
+<span class="text-[11px] font-semibold text-gray-500" id="liveTime"></span>
 </div>
 
-<div id="newsFeedList" class="space-y-4">
+<div id="newsFeedList" class="space-y-3">
 <p class="text-center text-xs text-gray-400 py-8 font-bold">समाचार लोड हो रहे हैं...</p>
 </div>
 
@@ -1229,15 +1221,15 @@ body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 </div>
 
 <!-- FOOTER WITH ADSENSE ESSENTIAL PAGES / SECTIONS -->
-<footer class="bg-white border-t py-5 px-4 text-center space-y-2.5">
-  <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-bold text-slate-700">
-    <button type="button" onclick="openSiteInfoModal('about')" class="hover:text-red-700 underline underline-offset-4 cursor-pointer">About Us (हमारे बारे में)</button>
-    <button type="button" onclick="openSiteInfoModal('contact')" class="hover:text-red-700 underline underline-offset-4 cursor-pointer">Contact Us (संपर्क करें)</button>
-    <button type="button" onclick="openSiteInfoModal('privacy')" class="hover:text-red-700 underline underline-offset-4 cursor-pointer">Privacy Policy (गोपनीयता नीति)</button>
-    <button type="button" onclick="openSiteInfoModal('disclaimer')" class="hover:text-red-700 underline underline-offset-4 cursor-pointer">Disclaimer (अस्वीकरण)</button>
+<footer class="bg-white border-t py-4 px-4 text-center space-y-2">
+  <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-bold text-slate-700">
+    <button type="button" onclick="openSiteInfoModal('about')" class="hover:text-red-700 underline underline-offset-4 cursor-pointer">About Us</button>
+    <button type="button" onclick="openSiteInfoModal('contact')" class="hover:text-red-700 underline underline-offset-4 cursor-pointer">Contact Us</button>
+    <button type="button" onclick="openSiteInfoModal('privacy')" class="hover:text-red-700 underline underline-offset-4 cursor-pointer">Privacy Policy</button>
+    <button type="button" onclick="openSiteInfoModal('disclaimer')" class="hover:text-red-700 underline underline-offset-4 cursor-pointer">Disclaimer</button>
   </div>
-  <div class="text-xs font-bold text-slate-800">© 2026 आवाज़ बुंदेलखंड न्यूज़ | निष्पक्ष डिजिटल पत्रकारिता</div>
-  <div class="text-[11px] font-black text-red-700 tracking-wide uppercase">This app created by Mayank Yaduvanshi Mamna</div>
+  <div class="text-[11px] font-bold text-slate-800">© 2026 आवाज़ बुंदेलखंड न्यूज़ | निष्पक्ष डिजिटल पत्रकारिता</div>
+  <div class="text-[10px] font-black text-red-700 tracking-wide uppercase">This app created by Mayank Yaduvanshi Mamna</div>
 </footer>
 
 <!-- SCRIPT ENGINE -->
@@ -1325,7 +1317,7 @@ const SITE_INFO_PAGES = {
   about: {
     title: "About Us — आवाज़ बुंदेलखंड न्यूज़",
     html: `
-      <p><strong>आवाज़ बुंदेलखंड न्यूज़</strong> (aawajbundelkhandnews.in) बुंदेलखंड क्षेत्र—हमीरपुर, सरीला, ममना, महोबा, झांसी और आसपास के ग्रामीण व शहरी इलाकों से जुड़ी ताज़ा खबरें, जनहित के मुद्दे और ग्राउंड रिपोर्ट प्रस्तुत करने वाला डिजिटल समाचार मंच है।</p>
+      <p><strong>आवाज़ बुंदेलखंड न्यूज़</strong> बुंदेलखंड क्षेत्र—हमीरपुर, सरीला, ममना, महोबा, झांसी और आसपास के ग्रामीण व शहरी इलाकों से जुड़ी ताज़ा खबरें, जनहित के मुद्दे और ग्राउंड रिपोर्ट प्रस्तुत करने वाला डिजिटल समाचार मंच है।</p>
       <p>हमारा उद्देश्य स्थानीय नागरिकों, किसानों, युवाओं और समाज से जुड़ी सही, संतुलित और समयबद्ध जानकारी सरल भाषा में पाठकों तक पहुँचाना है।</p>
     `
   },
@@ -1333,7 +1325,6 @@ const SITE_INFO_PAGES = {
     title: "Contact Us — संपर्क करें",
     html: `
       <p>समाचार सुझाव, स्थानीय समस्या, विज्ञापन या संपादकीय संपर्क के लिए आप हमसे नीचे दिए गए माध्यमों से जुड़ सकते हैं:</p>
-      <p><strong>पोर्टल:</strong> https://aawajbundelkhandnews.in</p>
       <p><strong>संपर्क नंबर / WhatsApp:</strong> +91 8853252811</p>
       <p><strong>क्षेत्र:</strong> ममना, तहसील सरीला, जनपद हमीरपुर, उत्तर प्रदेश</p>
     `
@@ -1342,13 +1333,13 @@ const SITE_INFO_PAGES = {
     title: "Privacy Policy — गोपनीयता नीति",
     html: `
       <p><strong>आवाज़ बुंदेलखंड न्यूज़</strong> पाठकों की गोपनीयता का सम्मान करता है। जब आप पाठक खाते के लिए पंजीकरण या लॉगिन करते हैं, तो केवल आवश्यक जानकारी (जैसे नाम और मोबाइल नंबर) सेवा के संचालन के लिए उपयोग की जाती है।</p>
-      <p>हम उपयोगकर्ताओं की निजी जानकारी अनावश्यक रूप से तीसरे पक्ष को नहीं बेचते। वेबसाइट पर विज्ञापन सेवाओं (जैसे Google AdSense) द्वारा कुकीज़ या ब्राउज़र पहचान का उपयोग प्रासंगिक विज्ञापन दिखाने और साइट अनुभव सुधारने के लिए किया जा सकता है।</p>
+      <p>हम उपयोगकर्ताओं की निजी जानकारी अनावश्यक रूप से तीसरे पक्ष को नहीं बेचते। विज्ञापन सेवाओं द्वारा कुकीज़ या ब्राउज़र पहचान का उपयोग प्रासंगिक विज्ञापन दिखाने और साइट अनुभव सुधारने के लिए किया जा सकता है।</p>
     `
   },
   disclaimer: {
     title: "Disclaimer — अस्वीकरण",
     html: `
-      <p>इस वेबसाइट और ऐप पर प्रकाशित समाचार, वीडियो और जानकारी सामान्य सूचना व जन-जागरूकता के उद्देश्य से साझा की जाती है। यद्यपि हर संभव प्रयास किया जाता है कि जानकारी सटीक और अद्यतन हो, फिर भी किसी भी जानकारी की पूर्णता या तात्कालिकता की निरपेक्ष गारंटी नहीं दी जाती।</p>
+      <p>इस ऐप और पोर्टल पर प्रकाशित समाचार, वीडियो और जानकारी सामान्य सूचना व जन-जागरूकता के उद्देश्य से साझा की जाती है। यद्यपि हर संभव प्रयास किया जाता है कि जानकारी सटीक और अद्यतन हो, फिर भी किसी भी जानकारी की पूर्णता या तात्कालिकता की निरपेक्ष गारंटी नहीं दी जाती।</p>
       <p>प्रायोजित विज्ञापनों या बाहरी लिंक (जैसे YouTube / Facebook) की सामग्री के लिए संबंधित स्रोत या विज्ञापनदाता उत्तरदायी हो सकते हैं।</p>
     `
   }
@@ -2341,8 +2332,8 @@ function loadAdminSpecialAd() {
     const data = snap.val(), adCard = document.getElementById("adminHouseAdCard"), vid = document.getElementById("adminAutoplayVideo");
     if (!data || !data.videoUrl) { if (adCard) adCard.classList.add("hidden"); if (vid) { vid.pause(); vid.src = ""; } return; }
     if (adCard) adCard.classList.remove("hidden");
-    document.getElementById("adminAdTitleShow").innerText = data.title || "आवाज़ बुंदेलखंड न्यूज़ • स्पेशल विज्ञापन";
-    document.getElementById("adminAdSubtitleShow").innerText = data.sub || "प्रधान संपादक मयंक सिंह द्वारा विशेष रूप से प्रस्तुत";
+    document.getElementById("adminAdTitleShow").innerText = data.title || "आवाज़ बुंदेलखंड न्यूज़";
+    document.getElementById("adminAdSubtitleShow").innerText = data.sub || "विज्ञापन देने और रिपोर्टर बनने के लिये सम्पर्क करें";
     document.getElementById("adminAdActionBtn").href = data.actionLink || "javascript:shareArticle()";
     if (vid && vid.src !== data.videoUrl) {
       vid.muted = true;
@@ -2384,8 +2375,8 @@ function saveAdminSpecialAd() {
   const finalVideo = adminSpecialVideoBase64 || document.getElementById("adminAdVideoUrlInput").value.trim();
   if (!finalVideo) return alert("कृपया वीडियो चुनें या लिंक भरें!");
   db.ref("settings/admin_special_ad").set({
-    title: document.getElementById("adminAdTitleInput").value.trim() || "आवाज़ बुंदेलखंड न्यूज़ • स्पेशल विज्ञापन",
-    sub: document.getElementById("adminAdSubInput").value.trim() || "प्रधान संपादक मयंक सिंह द्वारा विशेष रूप से प्रस्तुत",
+    title: document.getElementById("adminAdTitleInput").value.trim() || "आवाज़ बुंदेलखंड न्यूज़",
+    sub: document.getElementById("adminAdSubInput").value.trim() || "विज्ञापन देने और रिपोर्टर बनने के लिये सम्पर्क करें",
     videoUrl: finalVideo, actionLink: document.getElementById("adminAdActionLinkInput").value.trim() || "javascript:shareArticle()", updatedAt: Date.now()
   }).then(() => alert("स्पेशल वीडियो Ad सेव हो गया!"));
 }
@@ -3160,7 +3151,7 @@ function renderNewsArticlesList(articles) {
   }
 
   if (!shortsFound) {
-    shortsBar.innerHTML = "<p class='text-[10px] text-gray-400 py-2'>अभी कोई 50-सेकेंड रील्स उपलब्ध नहीं हैं।</p>";
+    shortsBar.innerHTML = "<p class='text-[11px] text-gray-400 py-1.5'>अभी कोई 50-सेकेंड रील्स उपलब्ध नहीं हैं।</p>";
   }
 
   attachVideoFocusListeners();
